@@ -10,3 +10,6 @@
 # Python cache from generator runs
 __pycache__/
 *.py[cod]
+
+# Obsidian
+.obsidian
