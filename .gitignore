@@ -1,0 +1,12 @@
+.DS_Store
+**/.DS_Store
+
+# Local editor and OS noise
+.idea/
+.vscode/
+*.swp
+*~
+
+# Python cache from generator runs
+__pycache__/
+*.py[cod]
