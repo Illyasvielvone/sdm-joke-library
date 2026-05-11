@@ -1,0 +1,61 @@
+---
+title: "Start With These 50"
+rating: clean
+tags:
+  - jokes/index
+related:
+  - "[[Start Here]]"
+---
+
+# Start With These 50
+
+- [[10 Anthology/01 Everyday Life/Commuting & Public Transport#^commuting-and-public-transport-the-honest-delayed-train-001|Commuting & Public Transport - The Honest Delayed Train]]
+- [[10 Anthology/01 Everyday Life/Food & Restaurants#^food-and-restaurants-a-familiar-pattern-022|Food & Restaurants - A Familiar Pattern]]
+- [[10 Anthology/01 Everyday Life/Health & Fitness#^health-and-fitness-a-useful-warning-018|Health & Fitness - A Useful Warning]]
+- [[10 Anthology/01 Everyday Life/Home & Chores#^home-and-chores-junk-drawer-with-confidence-014|Home & Chores - Junk Drawer With Confidence]]
+- [[10 Anthology/01 Everyday Life/Travel & Hotels#^travel-and-hotels-a-familiar-pattern-010|Travel & Hotels - A Familiar Pattern]]
+- [[10 Anthology/01 Everyday Life/Sleep & Morning Routines#^sleep-and-morning-routines-a-useful-warning-006|Sleep & Morning Routines - A Useful Warning]]
+- [[10 Anthology/02 Work & Office/Meetings#^meetings-calendar-invite-with-confidence-002|Meetings - Calendar Invite With Confidence]]
+- [[10 Anthology/02 Work & Office/Email and Slack#^email-and-slack-the-quiet-disaster-021|Email and Slack - The Quiet Disaster]]
+- [[10 Anthology/02 Work & Office/Managers and Deadlines#^managers-and-deadlines-the-honest-manager-s-optimism-013|Managers and Deadlines - The Honest Manager's Optimism]]
+- [[10 Anthology/02 Work & Office/Remote Work#^remote-work-two-modes-005|Remote Work - Two Modes]]
+- [[10 Anthology/02 Work & Office/Job Interviews#^job-interviews-almost-helpful-024|Job Interviews - Almost Helpful]]
+- [[10 Anthology/03 Tech & Internet/Technology & Software#^technology-and-software-the-polite-version-016|Technology & Software - The Polite Version]]
+- [[10 Anthology/03 Tech & Internet/Social Media Behaviour#^social-media-behaviour-unexpected-documentation-008|Social Media Behaviour - Unexpected Documentation]]
+- [[10 Anthology/03 Tech & Internet/Group Chats#^group-chats-a-small-problem-027|Group Chats - A Small Problem]]
+- [[10 Anthology/03 Tech & Internet/AI Assistants#^ai-assistants-the-real-requirement-019|AI Assistants - The Real Requirement]]
+- [[10 Anthology/03 Tech & Internet/Online Comments#^online-comments-the-official-explanation-011|Online Comments - The Official Explanation]]
+- [[10 Anthology/03 Tech & Internet/Tech Support#^tech-support-a-small-problem-003|Tech Support - A Small Problem]]
+- [[10 Anthology/04 Engineering & CS/Computer Science#^computer-science-a-familiar-pattern-022|Computer Science - A Familiar Pattern]]
+- [[10 Anthology/04 Engineering & CS/Algorithms and Data Structures#^algorithms-and-data-structures-a-familiar-pattern-010|Algorithms and Data Structures - A Familiar Pattern]]
+- [[10 Anthology/04 Engineering & CS/AI and Machine Learning#^ai-and-machine-learning-a-small-problem-027|AI and Machine Learning - A Small Problem]]
+- [[10 Anthology/04 Engineering & CS/Hardware and Electronics#^hardware-and-electronics-a-small-problem-015|Hardware and Electronics - A Small Problem]]
+- [[10 Anthology/04 Engineering & CS/Embedded Systems and Microcontrollers#^embedded-systems-and-microcontrollers-a-small-problem-003|Embedded Systems and Microcontrollers - A Small Problem]]
+- [[10 Anthology/04 Engineering & CS/Circuits, Signals, and Control#^circuits-signals-and-control-unexpected-documentation-020|Circuits, Signals, and Control - Unexpected Documentation]]
+- [[10 Anthology/04 Engineering & CS/Maths for Engineers#^maths-for-engineers-unexpected-documentation-008|Maths for Engineers - Unexpected Documentation]]
+- [[10 Anthology/04 Engineering & CS/Engineering Project Life#^engineering-project-life-the-honest-demo-025|Engineering Project Life - The Honest Demo]]
+- [[10 Anthology/05 Relationships/Dating Apps#^dating-apps-the-honest-opening-line-013|Dating Apps - The Honest Opening Line]]
+- [[10 Anthology/05 Relationships/Couples and Arguments#^couples-and-arguments-the-quiet-disaster-009|Couples and Arguments - The Quiet Disaster]]
+- [[10 Anthology/05 Relationships/Texting and Miscommunication#^texting-and-miscommunication-two-modes-005|Texting and Miscommunication - Two Modes]]
+- [[10 Anthology/05 Relationships/Compliments and Insults#^compliments-and-insults-the-honest-backhanded-compliment-001|Compliments and Insults - The Honest Backhanded Compliment]]
+- [[10 Anthology/05 Relationships/Breakups and Moving On#^breakups-and-moving-on-a-familiar-pattern-022|Breakups and Moving On - A Familiar Pattern]]
+- [[10 Anthology/06 Language & Wordplay/Idioms Gone Wrong#^idioms-gone-wrong-a-useful-warning-018|Idioms Gone Wrong - A Useful Warning]]
+- [[10 Anthology/06 Language & Wordplay/Misheard English#^misheard-english-accent-with-confidence-014|Misheard English - Accent With Confidence]]
+- [[10 Anthology/06 Language & Wordplay/Polite Insults#^polite-insults-a-familiar-pattern-010|Polite Insults - A Familiar Pattern]]
+- [[10 Anthology/06 Language & Wordplay/Translation Trouble#^translation-trouble-a-useful-warning-006|Translation Trouble - A Useful Warning]]
+- [[10 Anthology/07 Regional Humour/American Casual Humour#^american-casual-humour-two-modes-005|American Casual Humour - Two Modes]]
+- [[10 Anthology/07 Regional Humour/Canadian Politeness#^canadian-politeness-the-real-requirement-007|Canadian Politeness - The Real Requirement]]
+- [[10 Anthology/07 Regional Humour/Regional Stereotype Mechanics#^regional-stereotype-mechanics-the-quiet-disaster-009|Regional Stereotype Mechanics - The Quiet Disaster]]
+- [[10 Anthology/07 Regional Humour/Global English Confusions#^global-english-confusions-the-official-explanation-011|Global English Confusions - The Official Explanation]]
+- [[10 Anthology/08 Forms/Dialogue Jokes#^dialogue-jokes-a-small-problem-003|Dialogue Jokes - A Small Problem]]
+- [[10 Anthology/08 Forms/Story Jokes#^story-jokes-two-modes-017|Story Jokes - Two Modes]]
+- [[10 Anthology/08 Forms/Comebacks & Banter#^comebacks-and-banter-two-modes-005|Comebacks & Banter - Two Modes]]
+- [[10 Anthology/08 Forms/Observational Bits#^observational-bits-the-quiet-disaster-021|Observational Bits - The Quiet Disaster]]
+- [[10 Anthology/09 Mood/Dry and Deadpan#^dry-and-deadpan-almost-helpful-012|Dry and Deadpan - Almost Helpful]]
+- [[10 Anthology/09 Mood/Mildly Dark Humour#^mildly-dark-humour-unexpected-documentation-008|Mildly Dark Humour - Unexpected Documentation]]
+- [[10 Anthology/09 Mood/Cringe and Awkward#^cringe-and-awkward-the-polite-version-004|Cringe and Awkward - The Polite Version]]
+- [[10 Anthology/09 Mood/Comfortably Cynical#^comfortably-cynical-the-honest-small-disappointment-025|Comfortably Cynical - The Honest Small Disappointment]]
+- [[80 After Dark/Crude & Rude#^crude-and-rude-a-familiar-pattern-022|Crude & Rude - A Familiar Pattern]]
+- [[80 After Dark/Political & Taboo#^political-and-taboo-a-familiar-pattern-022|Political & Taboo - A Familiar Pattern]]
+- [[80 After Dark/Offensive But Common Online Patterns#^offensive-but-common-online-patterns-a-familiar-pattern-022|Offensive But Common Online Patterns - A Familiar Pattern]]
+- [[80 After Dark/Cynical Work Jokes#^cynical-work-jokes-a-familiar-pattern-022|Cynical Work Jokes - A Familiar Pattern]]
