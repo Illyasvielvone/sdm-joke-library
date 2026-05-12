@@ -228,6 +228,12 @@ def set_read_state(path: Path, joke_id: str, read: bool) -> dict[str, Any]:
     return state
 
 
+def reset_state(path: Path = STATE_PATH) -> dict[str, Any]:
+    state: dict[str, Any] = {}
+    write_state(path, state)
+    return state
+
+
 def save_manifest(root: Path = ROOT, path: Path = MANIFEST_PATH) -> dict[str, Any]:
     manifest = build_manifest(root)
     write_json_atomic(path, manifest)
@@ -265,6 +271,11 @@ def validate_state_payload(payload: Any) -> tuple[str, bool]:
     if not isinstance(read, bool):
         raise StateError("Request payload must include a boolean read value")
     return joke_id, read
+
+
+def validate_reset_payload(payload: Any) -> None:
+    if not isinstance(payload, dict) or payload.get("confirm") is not True:
+        raise StateError("Reset request must include confirm: true")
 
 
 class JokeReaderHandler(SimpleHTTPRequestHandler):
@@ -318,6 +329,13 @@ class JokeReaderHandler(SimpleHTTPRequestHandler):
                 payload = json.loads(raw.decode("utf-8"))
                 joke_id, read = validate_state_payload(payload)
                 self.send_json(set_read_state(STATE_PATH, joke_id, read))
+                return
+            if path == "/api/state/reset":
+                length = int(self.headers.get("Content-Length", "0"))
+                raw = self.rfile.read(length) if length else b"{}"
+                payload = json.loads(raw.decode("utf-8"))
+                validate_reset_payload(payload)
+                self.send_json(reset_state(STATE_PATH))
                 return
             self.send_error_json("Unknown API endpoint", HTTPStatus.NOT_FOUND)
         except json.JSONDecodeError:

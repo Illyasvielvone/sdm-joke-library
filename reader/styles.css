@@ -40,6 +40,7 @@ button {
   position: relative;
   z-index: 2;
   padding: 68px 32px 40px;
+  transition: padding 260ms ease;
 }
 
 .topbar {
@@ -104,6 +105,15 @@ button {
   box-shadow: 0 20px 64px rgba(35, 58, 78, 0.15);
   backdrop-filter: blur(14px);
   padding: 32px 42px 28px;
+  transition: width 260ms ease, margin 260ms ease, min-height 260ms ease, transform 260ms ease;
+}
+
+.mode-filter .reader-card {
+  width: min(740px, calc(100vw - 560px));
+  min-height: 390px;
+  margin-left: clamp(430px, 33vw, 500px);
+  margin-right: auto;
+  transform: translateY(4px);
 }
 
 .reader-card h1 {
@@ -158,20 +168,24 @@ button {
 .filter-desk {
   position: fixed;
   top: 52px;
-  right: 0;
-  bottom: 0;
-  width: min(390px, 94vw);
+  left: 18px;
+  bottom: 18px;
+  width: min(410px, calc(100vw - 36px));
   overflow: auto;
-  padding: 18px;
-  border-left: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.84);
-  backdrop-filter: blur(14px);
-  transform: translateX(100%);
-  transition: transform 220ms ease;
+  padding: 14px;
+  border: 1px solid rgba(214, 225, 232, 0.78);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 24px 70px rgba(35, 58, 78, 0.16);
+  backdrop-filter: blur(16px);
+  transform: translateX(calc(-100% - 28px));
+  opacity: 0;
+  transition: transform 260ms ease, opacity 220ms ease;
 }
 
 .mode-filter .filter-desk {
   transform: translateX(0);
+  opacity: 1;
 }
 
 .after-dark-active .topbar {
@@ -182,8 +196,32 @@ button {
   box-shadow: 0 20px 64px rgba(96, 45, 38, 0.18);
 }
 
-.filter-desk section {
-  margin-bottom: 18px;
+.filter-panel {
+  margin-bottom: 10px;
+  padding: 12px;
+  border: 1px solid rgba(102, 114, 131, 0.12);
+  border-radius: 8px;
+}
+
+.topic-panel {
+  background: rgba(202, 233, 188, 0.82);
+}
+
+.state-panel {
+  background: rgba(237, 235, 144, 0.78);
+}
+
+.after-panel {
+  background: rgba(190, 226, 243, 0.82);
+}
+
+.queue-panel {
+  background: rgba(221, 226, 247, 0.8);
+}
+
+.danger-panel {
+  margin-bottom: 0;
+  background: rgba(251, 226, 220, 0.78);
 }
 
 .filter-desk h2 {
@@ -191,9 +229,72 @@ button {
   font-size: 1rem;
 }
 
+.filter-desk label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.25;
+}
+
 .topic-filters {
   display: grid;
-  gap: 7px;
+  gap: 8px;
+}
+
+.topic-group {
+  border-top: 1px solid rgba(13, 77, 49, 0.16);
+  padding-top: 8px;
+}
+
+.topic-group:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.topic-group-label {
+  align-items: center;
+  color: #173b29;
+  font-weight: 750;
+}
+
+.topic-group-name {
+  flex: 1;
+}
+
+.topic-count,
+.topic-note-count {
+  color: rgba(29, 41, 53, 0.58);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.topic-details {
+  margin: 6px 0 0 28px;
+}
+
+.topic-details summary {
+  color: rgba(29, 41, 53, 0.62);
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.topic-note-label {
+  margin-top: 6px;
+  color: #244536;
+  font-size: 0.92rem;
+}
+
+.danger-panel p,
+.queue-panel p {
+  margin: 0 0 10px;
+  color: #5c6876;
+}
+
+.danger-button {
+  border-color: rgba(138, 75, 53, 0.45);
+  background: rgba(255, 255, 255, 0.76);
+  color: #8a3f2c;
 }
 
 dialog {
@@ -502,6 +603,25 @@ dialog::backdrop {
 }
 
 @media (max-width: 760px) {
+  .app {
+    padding-inline: 18px;
+  }
+
+  .reader-card,
+  .mode-filter .reader-card {
+    width: min(100%, calc(100vw - 36px));
+    margin: 28px auto 0;
+    transform: none;
+  }
+
+  .filter-desk {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: auto;
+    transform: translateY(calc(100% + 20px));
+  }
+
   .meteor-lane {
     display: none;
   }

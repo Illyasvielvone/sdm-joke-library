@@ -6,12 +6,15 @@ const state = {
   history: [],
   filters: {
     readState: "unread",
+    groups: new Set(),
     topics: new Set(),
     afterDarkOnly: false,
     mixAfterDark: false
   },
   expandedCallouts: new Set(),
-  autoReadTimer: null
+  autoReadTimer: null,
+  resetArmed: false,
+  resetTimer: null
 };
 
 const $ = (id) => document.getElementById(id);
@@ -36,33 +39,91 @@ function topicKey(joke) {
   return joke.topic_path.join(" / ");
 }
 
+function topicGroupKey(joke) {
+  return joke.topic_path[0] || "Other";
+}
+
 function buildTopicFilters() {
-  const topicSet = new Set(state.manifest.map(topicKey));
-  const topics = [...topicSet].sort();
+  const groups = new Map();
+  for (const joke of state.manifest) {
+    const group = topicGroupKey(joke);
+    const topic = topicKey(joke);
+    if (!groups.has(group)) groups.set(group, {jokes: 0, topics: new Map()});
+    const groupData = groups.get(group);
+    groupData.jokes += 1;
+    groupData.topics.set(topic, (groupData.topics.get(topic) || 0) + 1);
+  }
+  const groupSet = new Set(groups.keys());
+  const topicSet = new Set([...groups.values()].flatMap((group) => [...group.topics.keys()]));
+  state.filters.groups = new Set([...state.filters.groups].filter((group) => groupSet.has(group)));
   state.filters.topics = new Set([...state.filters.topics].filter((topic) => topicSet.has(topic)));
   const container = $("topicFilters");
   container.innerHTML = "";
-  for (const topic of topics) {
+  for (const [group, groupData] of [...groups.entries()].sort(([left], [right]) => left.localeCompare(right))) {
+    const item = document.createElement("article");
+    item.className = "topic-group";
     const label = document.createElement("label");
+    label.className = "topic-group-label";
     const input = document.createElement("input");
     input.type = "checkbox";
-    input.value = topic;
-    input.checked = state.filters.topics.has(topic);
+    input.value = group;
+    input.checked = state.filters.groups.has(group);
     input.addEventListener("change", () => {
-      if (input.checked) state.filters.topics.add(topic);
-      else state.filters.topics.delete(topic);
+      if (input.checked) state.filters.groups.add(group);
+      else state.filters.groups.delete(group);
       rebuildQueue();
       showNext();
     });
-    label.append(input, ` ${topic}`);
-    container.append(label);
+    const name = document.createElement("span");
+    name.className = "topic-group-name";
+    name.textContent = group;
+    const count = document.createElement("span");
+    count.className = "topic-count";
+    count.textContent = `${groupData.jokes} jokes`;
+    label.append(input, name, count);
+    item.append(label);
+
+    const details = document.createElement("details");
+    details.className = "topic-details";
+    const summary = document.createElement("summary");
+    summary.textContent = "Notes";
+    details.append(summary);
+    for (const [topic, topicCount] of [...groupData.topics.entries()].sort(([left], [right]) => left.localeCompare(right))) {
+      const noteLabel = document.createElement("label");
+      noteLabel.className = "topic-note-label";
+      const noteInput = document.createElement("input");
+      noteInput.type = "checkbox";
+      noteInput.value = topic;
+      noteInput.checked = state.filters.topics.has(topic);
+      noteInput.addEventListener("change", () => {
+        if (noteInput.checked) state.filters.topics.add(topic);
+        else state.filters.topics.delete(topic);
+        rebuildQueue();
+        showNext();
+      });
+      const noteName = topic.split(" / ").slice(1).join(" / ") || topic;
+      noteLabel.append(noteInput, ` ${noteName} `);
+      const noteCount = document.createElement("span");
+      noteCount.className = "topic-note-count";
+      noteCount.textContent = `${topicCount}`;
+      noteLabel.append(noteCount);
+      details.append(noteLabel);
+    }
+    item.append(details);
+    container.append(item);
   }
 }
 
 function matchesFilters(joke) {
   if (state.filters.afterDarkOnly && !joke.after_dark) return false;
   if (!state.filters.mixAfterDark && !state.filters.afterDarkOnly && joke.after_dark) return false;
-  if (state.filters.topics.size && !state.filters.topics.has(topicKey(joke))) return false;
+  if (
+    (state.filters.groups.size || state.filters.topics.size) &&
+    !state.filters.groups.has(topicGroupKey(joke)) &&
+    !state.filters.topics.has(topicKey(joke))
+  ) {
+    return false;
+  }
   if (state.filters.readState === "unread" && isRead(joke)) return false;
   if (state.filters.readState === "read" && !isRead(joke)) return false;
   return true;
@@ -79,8 +140,14 @@ function shuffle(items) {
 
 function rebuildQueue() {
   state.queue = shuffle(state.manifest.filter(matchesFilters));
-  $("queueStats").textContent = `${state.queue.length} matching jokes`;
+  updateQueueStats(`${state.queue.length} matching jokes`);
   updateAfterDarkMode();
+}
+
+function updateQueueStats(baseText) {
+  const selectedGroups = state.filters.groups.size + state.filters.topics.size;
+  const filterText = selectedGroups ? ` across ${selectedGroups} topic filters` : "";
+  $("queueStats").textContent = `${baseText}${filterText}`;
 }
 
 function renderCallouts(joke) {
@@ -131,7 +198,7 @@ function showNext() {
   state.current = state.queue.shift() || null;
   state.expandedCallouts.clear();
   renderCurrent();
-  $("queueStats").textContent = `${state.queue.length} queued after current`;
+  updateQueueStats(`${state.queue.length} queued after current`);
 }
 
 function showPrevious() {
@@ -152,6 +219,39 @@ async function setRead(read) {
   $("statusLine").textContent = read ? "Read" : "Unread";
 }
 
+function setResetArmed(armed) {
+  clearTimeout(state.resetTimer);
+  state.resetArmed = armed;
+  const button = $("resetReadStateButton");
+  const status = $("resetStatus");
+  if (armed) {
+    button.textContent = "Confirm reset";
+    status.textContent = "This clears every read mark from data/reading-state.json.";
+    state.resetTimer = setTimeout(() => setResetArmed(false), 7000);
+  } else {
+    button.textContent = "Reset read status";
+    status.textContent = "Reset all read marks back to unread.";
+  }
+}
+
+async function resetReadState() {
+  if (!state.resetArmed) {
+    setResetArmed(true);
+    return;
+  }
+  clearTimeout(state.autoReadTimer);
+  state.readState = await api("/api/state/reset", {
+    method: "POST",
+    body: JSON.stringify({confirm: true})
+  });
+  setResetArmed(false);
+  rebuildQueue();
+  if (state.current) state.queue = state.queue.filter((joke) => joke.id !== state.current.id);
+  updateQueueStats(`${state.queue.length} queued after current`);
+  $("statusLine").textContent = state.current ? "Unread" : "";
+  $("resetStatus").textContent = "All read marks are now unread.";
+}
+
 function scheduleAutoRead() {
   clearTimeout(state.autoReadTimer);
   if (!state.current || isRead(state.current)) return;
@@ -169,6 +269,9 @@ async function init() {
 
 document.addEventListener("DOMContentLoaded", () => {
   bindControls();
+  if (new URLSearchParams(window.location.search).get("mode") === "filter") {
+    setMode("filter");
+  }
   init().catch((error) => {
     $("jokeTitle").textContent = "Reader failed to load";
     $("jokeBody").textContent = error.message;
@@ -284,6 +387,11 @@ function bindControls() {
   $("allCalloutsButton").addEventListener("click", toggleAllCallouts);
   $("helpButton").addEventListener("click", openHelp);
   $("closeHelpButton").addEventListener("click", closeHelp);
+  $("resetReadStateButton").addEventListener("click", () => {
+    resetReadState().catch((error) => {
+      $("resetStatus").textContent = error.message;
+    });
+  });
   document.addEventListener("keydown", handleKeydown);
   document.querySelectorAll("input[name='readFilter']").forEach((input) => {
     input.addEventListener("change", () => {

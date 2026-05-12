@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Joke Reader</title>
-    <link rel="stylesheet" href="/styles.css?v=20260512-reader-mvp">
+    <link rel="stylesheet" href="/styles.css?v=20260512-reader-mvp-2">
   </head>
   <body>
     <div class="wallpaper" aria-hidden="true">
@@ -56,25 +56,30 @@
       </section>
 
       <aside class="filter-desk" aria-label="Filter desk">
-        <section>
+        <section class="filter-panel topic-panel">
           <h2>Topics</h2>
           <div id="topicFilters" class="topic-filters"></div>
         </section>
-        <section>
+        <section class="filter-panel state-panel">
           <h2>Read State</h2>
           <label><input type="radio" name="readFilter" value="unread" checked> Unread</label>
           <label><input type="radio" name="readFilter" value="all"> All</label>
           <label><input type="radio" name="readFilter" value="read"> Read</label>
         </section>
-        <section>
+        <section class="filter-panel after-panel">
           <h2>After Dark</h2>
           <label><input id="afterDarkOnly" type="checkbox"> Separate after-dark mode</label>
           <label><input id="mixAfterDark" type="checkbox"> Mix after-dark into queue</label>
         </section>
-        <section>
+        <section class="filter-panel queue-panel">
           <h2>Queue</h2>
           <p id="queueStats">No queue yet.</p>
           <button id="regenerateButton" type="button">Regenerate manifest</button>
+        </section>
+        <section class="filter-panel danger-panel">
+          <h2>Reset</h2>
+          <p id="resetStatus">Reset all read marks back to unread.</p>
+          <button id="resetReadStateButton" class="danger-button" type="button">Reset read status</button>
         </section>
       </aside>
 
@@ -93,6 +98,6 @@
       </dialog>
     </main>
 
-    <script src="/app.js?v=20260512-reader-mvp" defer></script>
+    <script src="/app.js?v=20260512-reader-mvp-2" defer></script>
   </body>
 </html>

@@ -135,6 +135,22 @@ class StateTests(unittest.TestCase):
                 reader.load_state(state_path)
             self.assertEqual(state_path.read_text(encoding="utf-8"), "{not valid json")
 
+    def test_reset_state_clears_file(self):
+        with tempfile.TemporaryDirectory() as temp:
+            state_path = Path(temp) / "reading-state.json"
+            reader.write_state(
+                state_path,
+                {
+                    "first": {"read": True, "read_at": "2026-05-12T00:00:00+00:00"},
+                    "second": {"read": False, "read_at": None},
+                },
+            )
+
+            state = reader.reset_state(state_path)
+
+            self.assertEqual(state, {})
+            self.assertEqual(json.loads(state_path.read_text(encoding="utf-8")), {})
+
 
 class ApiHelperTests(unittest.TestCase):
     def test_api_response_shapes(self):
@@ -149,3 +165,10 @@ class ApiHelperTests(unittest.TestCase):
             reader.validate_state_payload({"id": "", "read": True})
         with self.assertRaises(reader.StateError):
             reader.validate_state_payload({"id": "abc", "read": "yes"})
+
+    def test_reset_payload_validation(self):
+        reader.validate_reset_payload({"confirm": True})
+        with self.assertRaises(reader.StateError):
+            reader.validate_reset_payload({"confirm": False})
+        with self.assertRaises(reader.StateError):
+            reader.validate_reset_payload({})
