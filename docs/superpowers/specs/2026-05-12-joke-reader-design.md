@@ -63,7 +63,7 @@ This leaves a clean upgrade path:
 
 ## Data Model
 
-The stable joke identifier is the existing block ID on each joke heading:
+The stable joke identifier is the existing Obsidian block ID on each joke heading. It is the caret-prefixed suffix after the joke title:
 
 ```markdown
 ## Temporary Variable With Confidence ^programming-and-debugging-temporary-variable-with-confidence-002
@@ -109,6 +109,8 @@ Read state stays separate:
 ```
 
 `data/jokes-manifest.json` may be regenerated. `data/reading-state.json` must be preserved.
+
+The local server should regenerate `data/jokes-manifest.json` from Markdown on each launch so newly added jokes, topics, and notes are picked up automatically. It should also expose a manual regenerate action through the API/UI. New jokes appear unread by default because they will not yet have entries in `data/reading-state.json`.
 
 ## Markdown Parsing
 
@@ -242,7 +244,7 @@ Rules:
 - Report malformed state in the UI with a clear message.
 - State writes use an atomic write: write temp file, flush, then replace.
 - Marking read/unread updates only the target joke ID.
-- The manifest can be regenerated from Markdown when missing or stale.
+- The manifest is regenerated from Markdown on server launch and can also be regenerated manually from the UI/API.
 - If no jokes match filters, show an empty state with a button to loosen filters.
 - The reader must treat `10 Anthology/` and `80 After Dark/` as read-only content sources. Read/unread changes must be written only to app-owned data files such as `data/reading-state.json`, not back into anthology Markdown.
 

@@ -4,7 +4,7 @@
 
 **Goal:** Build a local file-backed joke reader website for the Obsidian humour anthology.
 
-**Architecture:** A Python standard-library local server parses vault Markdown, owns `data/jokes-manifest.json` and `data/reading-state.json`, exposes JSON APIs, and serves a vanilla HTML/CSS/JavaScript frontend from `reader/`. Anthology Markdown remains read-only; read status is persisted only in app-owned data files.
+**Architecture:** A Python standard-library local server parses vault Markdown, regenerates `data/jokes-manifest.json` on launch, owns `data/reading-state.json`, exposes JSON APIs, and serves a vanilla HTML/CSS/JavaScript frontend from `reader/`. Anthology Markdown remains read-only; read status is persisted only in app-owned data files.
 
 **Tech Stack:** Python 3 standard library, `unittest`, `http.server`, JSON files, vanilla HTML/CSS/JavaScript, SVG/CSS animation.
 
@@ -15,7 +15,7 @@
 Create or modify these files:
 
 - Create: `tools/joke_reader_server.py`
-  - Owns Markdown parsing, manifest generation, state-file operations, API handlers, and static-file serving.
+  - Owns Markdown parsing, launch-time manifest regeneration, state-file operations, API handlers, and static-file serving.
 - Create: `tests/test_joke_reader_server.py`
   - Tests parser, duplicate-ID detection, after-dark detection, state initialization, state updates, malformed-state protection, and API behavior.
 - Create: `reader/index.html`
@@ -23,7 +23,7 @@ Create or modify these files:
 - Create: `reader/styles.css`
   - Blue Topaz-inspired layout, focused/filter modes, soft morphing wave wallpaper, side meteor effects, reduced-motion support.
 - Create: `reader/app.js`
-  - Fetches manifest/state, manages queue/history/filter state, handles keyboard and mouse controls, auto-read dwell timer, explanation stepping, and help overlay.
+  - Fetches manifest/state, manages queue/history/filter state, handles keyboard and mouse controls, auto-read dwell timer, explanation stepping, manual manifest regeneration, and help overlay.
 - Create: `data/.gitkeep`
   - Keeps the app-owned data directory in git while allowing generated JSON to be ignored if desired.
 - Modify: `.gitignore`
@@ -475,7 +475,7 @@ def save_manifest(root: Path = ROOT, path: Path = MANIFEST_PATH) -> dict[str, An
     return manifest
 
 
-def load_or_create_manifest(root: Path = ROOT, path: Path = MANIFEST_PATH) -> dict[str, Any]:
+def load_manifest(root: Path = ROOT, path: Path = MANIFEST_PATH) -> dict[str, Any]:
     if not path.exists():
         return save_manifest(root, path)
     try:
@@ -603,7 +603,7 @@ class JokeReaderHandler(SimpleHTTPRequestHandler):
         path = urlparse(self.path).path
         try:
             if path == "/api/manifest":
-                self.send_json(load_or_create_manifest())
+                self.send_json(load_manifest())
                 return
             if path == "/api/state":
                 self.send_json(load_state())
@@ -639,7 +639,7 @@ class JokeReaderHandler(SimpleHTTPRequestHandler):
 def run_server(host: str = "127.0.0.1", port: int = 8765) -> None:
     DATA_DIR.mkdir(exist_ok=True)
     READER_DIR.mkdir(exist_ok=True)
-    load_or_create_manifest()
+    save_manifest()
     load_state()
     server = ThreadingHTTPServer((host, port), JokeReaderHandler)
     url = f"http://{host}:{port}/"
@@ -766,6 +766,7 @@ Create `reader/index.html`:
         <section>
           <h2>Queue</h2>
           <p id="queueStats">No queue yet.</p>
+          <button id="regenerateButton" type="button">Regenerate manifest</button>
         </section>
       </aside>
 
@@ -1183,7 +1184,7 @@ python3 tools/joke_reader_server.py --port 8765
 
 Open `http://127.0.0.1:8765/`.
 
-Expected: one joke renders in the focused card, the API creates `data/reading-state.json`, and no tag chips appear inside the card.
+Expected: one joke renders in the focused card, the server regenerates `data/jokes-manifest.json` on launch, the API creates `data/reading-state.json`, and no tag chips appear inside the card.
 
 - [ ] **Step 5: Commit app shell**
 
@@ -1304,6 +1305,13 @@ function bindControls() {
     rebuildQueue();
     showNext();
   });
+  $("regenerateButton").addEventListener("click", async () => {
+    const manifest = await api("/api/manifest/regenerate", {method: "POST"});
+    state.manifest = manifest.jokes;
+    buildTopicFilters();
+    rebuildQueue();
+    showNext();
+  });
   $("allCalloutsButton").addEventListener("click", toggleAllCallouts);
   $("helpButton").addEventListener("click", openHelp);
   $("closeHelpButton").addEventListener("click", closeHelp);
@@ -1379,6 +1387,7 @@ Expected:
 - `F` opens and closes Filter Desk.
 - `/` opens help.
 - Mouse buttons perform equivalent actions.
+- The Regenerate manifest button reloads jokes after Markdown changes without losing read state.
 
 - [ ] **Step 4: Commit controls work**
 
@@ -1583,7 +1592,7 @@ related:
 
 # Joke Reader
 
-The local joke reader shows one joke at a time, shuffles by selected topic ranges, keeps explanations folded until opened, and stores read/unread status in `data/reading-state.json`.
+The local joke reader shows one joke at a time, shuffles by selected topic ranges, keeps explanations folded until opened, and stores read/unread status in `data/reading-state.json`. It regenerates its joke manifest from Markdown when the server starts, so new notes and jokes become available automatically after restart.
 
 ## Launch
 
@@ -1670,6 +1679,7 @@ Verify:
 - `?` help button appears in Filter Desk and disappears in Focused Read Mode.
 - After-dark content is excluded until explicitly enabled.
 - Side-lane meteors do not cross the body text.
+- Newly added jokes appear after server restart or manual manifest regeneration and default to unread.
 
 - [ ] **Step 5: Commit final reader MVP**
 
@@ -1701,4 +1711,4 @@ Vagueness scan:
 
 Type consistency:
 
-- Server functions use `build_manifest`, `load_state`, `write_state`, `set_read_state`, `save_manifest`, and `load_or_create_manifest` consistently across tests, API code, and plan steps.
+- Server functions use `build_manifest`, `load_state`, `write_state`, `set_read_state`, `save_manifest`, and `load_manifest` consistently across tests, API code, and plan steps.
