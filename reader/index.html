@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Joke Reader</title>
+    <link rel="stylesheet" href="/styles.css?v=20260512-reader-mvp-2">
+  </head>
+  <body>
+    <div class="wallpaper" aria-hidden="true">
+      <div class="meteor-lane meteor-lane-left">
+        <span class="meteor meteor-a"></span>
+        <span class="meteor meteor-b"></span>
+        <span class="meteor meteor-c"></span>
+        <span class="meteor meteor-d"></span>
+        <span class="meteor meteor-e"></span>
+      </div>
+      <div class="meteor-lane meteor-lane-right">
+        <span class="meteor meteor-a"></span>
+        <span class="meteor meteor-b"></span>
+        <span class="meteor meteor-c"></span>
+        <span class="meteor meteor-d"></span>
+        <span class="meteor meteor-e"></span>
+      </div>
+      <svg class="waves" viewBox="0 0 1440 260" preserveAspectRatio="none">
+        <path class="wave wave-a" d="M0,92 C120,116 218,66 350,88 C478,110 546,158 704,126 C842,98 919,62 1060,92 C1195,121 1286,151 1440,112 L1440,260 L0,260 Z"></path>
+        <path class="wave wave-b" d="M0,142 C140,116 221,155 354,138 C502,119 574,105 724,132 C872,159 948,178 1084,144 C1228,109 1328,128 1440,150 L1440,260 L0,260 Z"></path>
+        <path class="wave wave-c" d="M0,184 C124,166 240,195 366,178 C502,160 596,176 724,188 C848,200 956,164 1090,178 C1222,191 1324,210 1440,184 L1440,260 L0,260 Z"></path>
+      </svg>
+    </div>
+
+    <main id="app" class="app mode-read">
+      <header class="topbar">
+        <button id="modeToggle" class="segmented" type="button" aria-label="Switch mode">
+          <span class="is-active">Read</span>
+          <span>Filters</span>
+        </button>
+        <div class="read-actions" aria-label="Reader controls">
+          <button id="prevButton" type="button" title="Previous joke (Left)">←</button>
+          <button id="nextButton" type="button" title="Next joke (Right)">→</button>
+          <button id="readButton" type="button" title="Mark read (Down)">✓</button>
+          <button id="unreadButton" type="button" title="Mark unread (Up)">↥</button>
+        </div>
+        <button id="helpButton" class="help-button" type="button" title="Help (?)">?</button>
+      </header>
+
+      <section class="reader-card" aria-live="polite">
+        <h1 id="jokeTitle">Loading jokes...</h1>
+        <blockquote id="jokeBody"></blockquote>
+        <div id="callouts" class="callouts"></div>
+        <div id="statusLine" class="status-line"></div>
+        <div class="card-actions">
+          <button id="allCalloutsButton" type="button">Expand all</button>
+          <button id="shuffleButton" type="button">Reshuffle</button>
+        </div>
+      </section>
+
+      <aside class="filter-desk" aria-label="Filter desk">
+        <section class="filter-panel topic-panel">
+          <h2>Topics</h2>
+          <div id="topicFilters" class="topic-filters"></div>
+        </section>
+        <section class="filter-panel state-panel">
+          <h2>Read State</h2>
+          <label><input type="radio" name="readFilter" value="unread" checked> Unread</label>
+          <label><input type="radio" name="readFilter" value="all"> All</label>
+          <label><input type="radio" name="readFilter" value="read"> Read</label>
+        </section>
+        <section class="filter-panel after-panel">
+          <h2>After Dark</h2>
+          <label><input id="afterDarkOnly" type="checkbox"> Separate after-dark mode</label>
+          <label><input id="mixAfterDark" type="checkbox"> Mix after-dark into queue</label>
+        </section>
+        <section class="filter-panel queue-panel">
+          <h2>Queue</h2>
+          <p id="queueStats">No queue yet.</p>
+          <button id="regenerateButton" type="button">Regenerate manifest</button>
+        </section>
+        <section class="filter-panel danger-panel">
+          <h2>Reset</h2>
+          <p id="resetStatus">Reset all read marks back to unread.</p>
+          <button id="resetReadStateButton" class="danger-button" type="button">Reset read status</button>
+        </section>
+      </aside>
+
+      <dialog id="helpDialog">
+        <h2>Keyboard Help</h2>
+        <dl>
+          <dt>Right / Left</dt><dd>Next / previous joke</dd>
+          <dt>Down / Up</dt><dd>Mark read / unread</dd>
+          <dt>Space or Enter</dt><dd>Step through explanations</dd>
+          <dt>A</dt><dd>Expand or collapse all explanations</dd>
+          <dt>F</dt><dd>Switch Read and Filters</dd>
+          <dt>R</dt><dd>Reshuffle current queue</dd>
+          <dt>/</dt><dd>Open this help overlay</dd>
+        </dl>
+        <button id="closeHelpButton" type="button">Close</button>
+      </dialog>
+    </main>
+
+    <script src="/app.js?v=20260512-reader-mvp-2" defer></script>
+  </body>
+</html>

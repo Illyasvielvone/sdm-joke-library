@@ -35,7 +35,7 @@ Create or modify these files:
 - Create: `tests/test_joke_reader_server.py`
 - Create: `tools/joke_reader_server.py`
 
-- [ ] **Step 1: Write parser tests**
+- [x] **Step 1: Write parser tests**
 
 Create `tests/test_joke_reader_server.py` with these initial tests:
 
@@ -146,7 +146,7 @@ class ParserTests(unittest.TestCase):
                 reader.build_manifest(root)
 ```
 
-- [ ] **Step 2: Run parser tests and verify failure**
+- [x] **Step 2: Run parser tests and verify failure**
 
 Run:
 
@@ -156,7 +156,7 @@ python3 -m unittest tests/test_joke_reader_server.py
 
 Expected: FAIL with `ModuleNotFoundError` or missing parser symbols because `tools/joke_reader_server.py` does not exist yet.
 
-- [ ] **Step 3: Implement parser and manifest generation**
+- [x] **Step 3: Implement parser and manifest generation**
 
 Create `tools/joke_reader_server.py` with parser support:
 
@@ -344,7 +344,7 @@ def build_manifest(root: Path = ROOT) -> dict[str, Any]:
     }
 ```
 
-- [ ] **Step 4: Run parser tests and verify pass**
+- [x] **Step 4: Run parser tests and verify pass**
 
 Run:
 
@@ -354,7 +354,7 @@ python3 -m unittest tests/test_joke_reader_server.py
 
 Expected: PASS for the three parser tests.
 
-- [ ] **Step 5: Commit parser work**
+- [x] **Step 5: Commit parser work**
 
 Run:
 
@@ -371,7 +371,7 @@ git commit -m "feat: add joke manifest parser"
 - Create: `data/.gitkeep`
 - Modify: `.gitignore`
 
-- [ ] **Step 1: Add state tests**
+- [x] **Step 1: Add state tests**
 
 Append these tests to `tests/test_joke_reader_server.py`:
 
@@ -407,7 +407,7 @@ class StateTests(unittest.TestCase):
             self.assertEqual(state_path.read_text(encoding="utf-8"), "{not valid json")
 ```
 
-- [ ] **Step 2: Run state tests and verify failure**
+- [x] **Step 2: Run state tests and verify failure**
 
 Run:
 
@@ -417,7 +417,7 @@ python3 -m unittest tests/test_joke_reader_server.py
 
 Expected: FAIL with missing `load_state`, `write_state`, or `set_read_state`.
 
-- [ ] **Step 3: Implement state helpers**
+- [x] **Step 3: Implement state helpers**
 
 Append these functions to `tools/joke_reader_server.py`:
 
@@ -487,7 +487,7 @@ def load_manifest(root: Path = ROOT, path: Path = MANIFEST_PATH) -> dict[str, An
     return manifest
 ```
 
-- [ ] **Step 4: Track data directory and ignore generated JSON**
+- [x] **Step 4: Track data directory and ignore generated JSON**
 
 Create `data/.gitkeep` as an empty file.
 
@@ -500,7 +500,7 @@ data/reading-state.json
 data/reading-state.json.tmp
 ```
 
-- [ ] **Step 5: Run tests and verify pass**
+- [x] **Step 5: Run tests and verify pass**
 
 Run:
 
@@ -510,7 +510,7 @@ python3 -m unittest tests/test_joke_reader_server.py
 
 Expected: PASS for parser and state tests.
 
-- [ ] **Step 6: Commit state work**
+- [x] **Step 6: Commit state work**
 
 Run:
 
@@ -525,7 +525,7 @@ git commit -m "feat: add file-backed reading state"
 - Modify: `tests/test_joke_reader_server.py`
 - Modify: `tools/joke_reader_server.py`
 
-- [ ] **Step 1: Add API unit tests**
+- [x] **Step 1: Add API unit tests**
 
 Append these tests to `tests/test_joke_reader_server.py`:
 
@@ -545,7 +545,7 @@ class ApiHelperTests(unittest.TestCase):
             reader.validate_state_payload({"id": "abc", "read": "yes"})
 ```
 
-- [ ] **Step 2: Run API tests and verify failure**
+- [x] **Step 2: Run API tests and verify failure**
 
 Run:
 
@@ -555,7 +555,7 @@ python3 -m unittest tests/test_joke_reader_server.py
 
 Expected: FAIL with missing API helper functions.
 
-- [ ] **Step 3: Implement API helpers and request handler**
+- [x] **Step 3: Implement API helpers and request handler**
 
 Append these API helpers and handler to `tools/joke_reader_server.py`:
 
@@ -670,7 +670,7 @@ if __name__ == "__main__":
     raise SystemExit(main())
 ```
 
-- [ ] **Step 4: Run tests and generate manifest**
+- [x] **Step 4: Run tests and generate manifest**
 
 Run:
 
@@ -681,7 +681,7 @@ python3 tools/joke_reader_server.py --regenerate-manifest
 
 Expected: tests PASS; manifest command prints `Generated 2301 jokes at .../data/jokes-manifest.json`.
 
-- [ ] **Step 5: Commit API work**
+- [x] **Step 5: Commit API work**
 
 Run:
 
@@ -697,7 +697,7 @@ git commit -m "feat: serve joke reader API"
 - Create: `reader/styles.css`
 - Create: `reader/app.js`
 
-- [ ] **Step 1: Create HTML shell**
+- [x] **Step 1: Create HTML shell**
 
 Create `reader/index.html`:
 
@@ -790,7 +790,7 @@ Create `reader/index.html`:
 </html>
 ```
 
-- [ ] **Step 2: Create initial app JavaScript**
+- [x] **Step 2: Create initial app JavaScript**
 
 Create `reader/app.js` with loading and rendering:
 
@@ -968,7 +968,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 ```
 
-- [ ] **Step 3: Create initial CSS**
+- [x] **Step 3: Create initial CSS**
 
 Create `reader/styles.css` with base layout:
 
@@ -1174,7 +1174,7 @@ dialog::backdrop {
 }
 ```
 
-- [ ] **Step 4: Smoke-test static app through local server**
+- [x] **Step 4: Smoke-test static app through local server**
 
 Run:
 
@@ -1186,7 +1186,7 @@ Open `http://127.0.0.1:8765/`.
 
 Expected: one joke renders in the focused card, the server regenerates `data/jokes-manifest.json` on launch, the API creates `data/reading-state.json`, and no tag chips appear inside the card.
 
-- [ ] **Step 5: Commit app shell**
+- [x] **Step 5: Commit app shell**
 
 Run:
 
@@ -1201,7 +1201,7 @@ git commit -m "feat: add joke reader app shell"
 - Modify: `reader/app.js`
 - Modify: `reader/styles.css`
 
-- [ ] **Step 1: Implement mode switch, keyboard controls, and callout stepping**
+- [x] **Step 1: Implement mode switch, keyboard controls, and callout stepping**
 
 Replace the event setup section at the bottom of `reader/app.js` with:
 
@@ -1344,7 +1344,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 ```
 
-- [ ] **Step 2: Add after-dark visual state**
+- [x] **Step 2: Add after-dark visual state**
 
 Add this function to `reader/app.js` and call it at the end of `rebuildQueue()`:
 
@@ -1366,7 +1366,7 @@ Add this CSS to `reader/styles.css`:
 }
 ```
 
-- [ ] **Step 3: Manual control check**
+- [x] **Step 3: Manual control check**
 
 Run:
 
@@ -1389,7 +1389,7 @@ Expected:
 - Mouse buttons perform equivalent actions.
 - The Regenerate manifest button reloads jokes after Markdown changes without losing read state.
 
-- [ ] **Step 4: Commit controls work**
+- [x] **Step 4: Commit controls work**
 
 Run:
 
@@ -1404,7 +1404,7 @@ git commit -m "feat: add joke reader controls"
 - Modify: `reader/index.html`
 - Modify: `reader/styles.css`
 
-- [ ] **Step 1: Add side-lane meteors to HTML**
+- [x] **Step 1: Add side-lane meteors to HTML**
 
 Inside each `.meteor-lane` in `reader/index.html`, add five meteor spans:
 
@@ -1416,7 +1416,7 @@ Inside each `.meteor-lane` in `reader/index.html`, add five meteor spans:
 <span class="meteor meteor-e"></span>
 ```
 
-- [ ] **Step 2: Add morphing wave animations and meteor CSS**
+- [x] **Step 2: Add morphing wave animations and meteor CSS**
 
 Append to `reader/styles.css`:
 
@@ -1541,7 +1541,7 @@ Append to `reader/styles.css`:
 }
 ```
 
-- [ ] **Step 3: Browser visual check**
+- [x] **Step 3: Browser visual check**
 
 Run:
 
@@ -1559,7 +1559,7 @@ Expected:
 - Focused card remains readable.
 - Filter Desk transition still works.
 
-- [ ] **Step 4: Commit wallpaper work**
+- [x] **Step 4: Commit wallpaper work**
 
 Run:
 
@@ -1574,7 +1574,7 @@ git commit -m "feat: add live reader wallpaper"
 - Modify: `00 Start Here/Build Progress.md`
 - Create: `00 Start Here/Joke Reader.md`
 
-- [ ] **Step 1: Add a reader launch note**
+- [x] **Step 1: Add a reader launch note**
 
 Create `00 Start Here/Joke Reader.md`:
 
@@ -1623,7 +1623,7 @@ http://127.0.0.1:8765/
 The reader treats `10 Anthology/` and `80 After Dark/` as read-only content sources. Read status is stored separately under `data/`.
 ```
 
-- [ ] **Step 2: Update build progress**
+- [x] **Step 2: Update build progress**
 
 Add a line to `00 Start Here/Build Progress.md` under the table notes:
 
@@ -1631,7 +1631,7 @@ Add a line to `00 Start Here/Build Progress.md` under the table notes:
 Reader MVP: local server reader added. Launch with `python3 tools/joke_reader_server.py --port 8765`.
 ```
 
-- [ ] **Step 3: Run automated verification**
+- [x] **Step 3: Run automated verification**
 
 Run:
 
@@ -1657,7 +1657,7 @@ Expected:
 - `rating: after-dark` in `10 Anthology/` has no output.
 - `rating: after-dark` in `80 After Dark/` count is at least `8`.
 
-- [ ] **Step 4: Run manual browser verification**
+- [x] **Step 4: Run manual browser verification**
 
 Run:
 
@@ -1681,7 +1681,7 @@ Verify:
 - Side-lane meteors do not cross the body text.
 - Newly added jokes appear after server restart or manual manifest regeneration and default to unread.
 
-- [ ] **Step 5: Commit final reader MVP**
+- [x] **Step 5: Commit final reader MVP**
 
 Run:
 

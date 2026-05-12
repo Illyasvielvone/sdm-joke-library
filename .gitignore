@@ -16,3 +16,8 @@ __pycache__/
 
 # Local brainstorming companion artifacts
 .superpowers/
+
+# Joke reader generated data
+data/jokes-manifest.json
+data/reading-state.json
+data/reading-state.json.tmp
