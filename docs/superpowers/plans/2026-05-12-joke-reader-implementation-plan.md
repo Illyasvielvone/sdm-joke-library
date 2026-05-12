@@ -1559,7 +1559,7 @@ Expected:
 - Focused card remains readable.
 - Filter Desk transition still works.
 
-- [ ] **Step 4: Commit wallpaper work**
+- [x] **Step 4: Commit wallpaper work**
 
 Run:
 
@@ -1574,7 +1574,7 @@ git commit -m "feat: add live reader wallpaper"
 - Modify: `00 Start Here/Build Progress.md`
 - Create: `00 Start Here/Joke Reader.md`
 
-- [ ] **Step 1: Add a reader launch note**
+- [x] **Step 1: Add a reader launch note**
 
 Create `00 Start Here/Joke Reader.md`:
 
@@ -1623,7 +1623,7 @@ http://127.0.0.1:8765/
 The reader treats `10 Anthology/` and `80 After Dark/` as read-only content sources. Read status is stored separately under `data/`.
 ```
 
-- [ ] **Step 2: Update build progress**
+- [x] **Step 2: Update build progress**
 
 Add a line to `00 Start Here/Build Progress.md` under the table notes:
 
@@ -1631,7 +1631,7 @@ Add a line to `00 Start Here/Build Progress.md` under the table notes:
 Reader MVP: local server reader added. Launch with `python3 tools/joke_reader_server.py --port 8765`.
 ```
 
-- [ ] **Step 3: Run automated verification**
+- [x] **Step 3: Run automated verification**
 
 Run:
 
@@ -1657,7 +1657,7 @@ Expected:
 - `rating: after-dark` in `10 Anthology/` has no output.
 - `rating: after-dark` in `80 After Dark/` count is at least `8`.
 
-- [ ] **Step 4: Run manual browser verification**
+- [x] **Step 4: Run manual browser verification**
 
 Run:
 
@@ -1681,7 +1681,7 @@ Verify:
 - Side-lane meteors do not cross the body text.
 - Newly added jokes appear after server restart or manual manifest regeneration and default to unread.
 
-- [ ] **Step 5: Commit final reader MVP**
+- [x] **Step 5: Commit final reader MVP**
 
 Run:
 

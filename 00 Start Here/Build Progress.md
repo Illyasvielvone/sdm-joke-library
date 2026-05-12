@@ -14,4 +14,6 @@ Updated: 2026-05-12
 | 7 Mechanics, culture, indexes | completed | 2301 | 138 | Hubs and indexes populated. |
 | 8 Verification | completed | 2301 | 138 | Final verification commands passed. |
 
+Reader MVP: local server reader added. Launch with `python3 tools/joke_reader_server.py --port 8765`.
+
 Next optional stage: limited image pass for meme/culture notes, pending user approval.
