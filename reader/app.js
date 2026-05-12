@@ -77,6 +77,7 @@ function shuffle(items) {
 function rebuildQueue() {
   state.queue = shuffle(state.manifest.filter(matchesFilters));
   $("queueStats").textContent = `${state.queue.length} matching jokes`;
+  updateAfterDarkMode();
 }
 
 function renderCallouts(joke) {
@@ -164,8 +165,142 @@ async function init() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  bindControls();
   init().catch((error) => {
     $("jokeTitle").textContent = "Reader failed to load";
     $("jokeBody").textContent = error.message;
   });
 });
+
+function setMode(mode) {
+  const app = $("app");
+  app.classList.toggle("mode-read", mode === "read");
+  app.classList.toggle("mode-filter", mode === "filter");
+  const labels = $("modeToggle").querySelectorAll("span");
+  labels[0].classList.toggle("is-active", mode === "read");
+  labels[1].classList.toggle("is-active", mode === "filter");
+}
+
+function toggleMode() {
+  const isFilter = $("app").classList.contains("mode-filter");
+  setMode(isFilter ? "read" : "filter");
+}
+
+function stepCallouts() {
+  if (!state.current || state.current.callouts.length === 0) return;
+  const total = state.current.callouts.length;
+  if (state.expandedCallouts.size < total) {
+    for (let index = 0; index < total; index += 1) {
+      if (!state.expandedCallouts.has(index)) {
+        state.expandedCallouts.add(index);
+        break;
+      }
+    }
+  } else {
+    for (let index = total - 1; index >= 0; index -= 1) {
+      if (state.expandedCallouts.has(index)) {
+        state.expandedCallouts.delete(index);
+        break;
+      }
+    }
+  }
+  renderCallouts(state.current);
+}
+
+function toggleAllCallouts() {
+  if (!state.current) return;
+  const total = state.current.callouts.length;
+  if (state.expandedCallouts.size === total) {
+    state.expandedCallouts.clear();
+  } else {
+    state.expandedCallouts = new Set(state.current.callouts.map((_, index) => index));
+  }
+  renderCallouts(state.current);
+}
+
+function openHelp() {
+  const dialog = $("helpDialog");
+  if (typeof dialog.showModal === "function") dialog.showModal();
+}
+
+function closeHelp() {
+  $("helpDialog").close();
+}
+
+function handleKeydown(event) {
+  const tag = event.target.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+  if (event.key === "ArrowRight") {
+    event.preventDefault();
+    showNext();
+  } else if (event.key === "ArrowLeft") {
+    event.preventDefault();
+    showPrevious();
+  } else if (event.key === "ArrowDown") {
+    event.preventDefault();
+    setRead(true);
+  } else if (event.key === "ArrowUp") {
+    event.preventDefault();
+    setRead(false);
+  } else if (event.key === " " || event.key === "Enter") {
+    event.preventDefault();
+    stepCallouts();
+  } else if (event.key.toLowerCase() === "a") {
+    event.preventDefault();
+    toggleAllCallouts();
+  } else if (event.key.toLowerCase() === "f") {
+    event.preventDefault();
+    toggleMode();
+  } else if (event.key.toLowerCase() === "r") {
+    event.preventDefault();
+    rebuildQueue();
+    showNext();
+  } else if (event.key === "/") {
+    event.preventDefault();
+    openHelp();
+  }
+}
+
+function bindControls() {
+  $("modeToggle").addEventListener("click", toggleMode);
+  $("prevButton").addEventListener("click", showPrevious);
+  $("nextButton").addEventListener("click", showNext);
+  $("readButton").addEventListener("click", () => setRead(true));
+  $("unreadButton").addEventListener("click", () => setRead(false));
+  $("shuffleButton").addEventListener("click", () => {
+    rebuildQueue();
+    showNext();
+  });
+  $("regenerateButton").addEventListener("click", async () => {
+    const manifest = await api("/api/manifest/regenerate", {method: "POST"});
+    state.manifest = manifest.jokes;
+    buildTopicFilters();
+    rebuildQueue();
+    showNext();
+  });
+  $("allCalloutsButton").addEventListener("click", toggleAllCallouts);
+  $("helpButton").addEventListener("click", openHelp);
+  $("closeHelpButton").addEventListener("click", closeHelp);
+  document.addEventListener("keydown", handleKeydown);
+  document.querySelectorAll("input[name='readFilter']").forEach((input) => {
+    input.addEventListener("change", () => {
+      state.filters.readState = input.value;
+      rebuildQueue();
+      showNext();
+    });
+  });
+  $("afterDarkOnly").addEventListener("change", (event) => {
+    state.filters.afterDarkOnly = event.target.checked;
+    rebuildQueue();
+    showNext();
+  });
+  $("mixAfterDark").addEventListener("change", (event) => {
+    state.filters.mixAfterDark = event.target.checked;
+    rebuildQueue();
+    showNext();
+  });
+}
+
+function updateAfterDarkMode() {
+  $("app").classList.toggle("after-dark-active", state.filters.afterDarkOnly || state.filters.mixAfterDark);
+}
