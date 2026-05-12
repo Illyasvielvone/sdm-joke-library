@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+from http import HTTPStatus
 from pathlib import Path
 
 from tools import joke_reader_server as reader
@@ -133,3 +134,18 @@ class StateTests(unittest.TestCase):
             with self.assertRaises(reader.StateError):
                 reader.load_state(state_path)
             self.assertEqual(state_path.read_text(encoding="utf-8"), "{not valid json")
+
+
+class ApiHelperTests(unittest.TestCase):
+    def test_api_response_shapes(self):
+        response = reader.json_response({"ok": True}, HTTPStatus.CREATED)
+        self.assertEqual(response["status"], 201)
+        self.assertEqual(response["body"], b'{\n  "ok": true\n}\n')
+        self.assertEqual(response["headers"]["Content-Type"], "application/json; charset=utf-8")
+
+    def test_state_payload_validation(self):
+        self.assertEqual(reader.validate_state_payload({"id": "abc", "read": True}), ("abc", True))
+        with self.assertRaises(reader.StateError):
+            reader.validate_state_payload({"id": "", "read": True})
+        with self.assertRaises(reader.StateError):
+            reader.validate_state_payload({"id": "abc", "read": "yes"})

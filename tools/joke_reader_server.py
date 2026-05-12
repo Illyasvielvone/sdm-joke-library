@@ -244,3 +244,113 @@ def load_manifest(root: Path = ROOT, path: Path = MANIFEST_PATH) -> dict[str, An
     if not isinstance(manifest, dict) or "jokes" not in manifest:
         return save_manifest(root, path)
     return manifest
+
+
+def json_response(payload: Any, status: HTTPStatus = HTTPStatus.OK) -> dict[str, Any]:
+    body = json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8") + b"\n"
+    return {
+        "status": int(status),
+        "headers": {"Content-Type": "application/json; charset=utf-8"},
+        "body": body,
+    }
+
+
+def validate_state_payload(payload: Any) -> tuple[str, bool]:
+    if not isinstance(payload, dict):
+        raise StateError("Request payload must be a JSON object")
+    joke_id = payload.get("id")
+    read = payload.get("read")
+    if not isinstance(joke_id, str) or not joke_id:
+        raise StateError("Request payload must include a non-empty string id")
+    if not isinstance(read, bool):
+        raise StateError("Request payload must include a boolean read value")
+    return joke_id, read
+
+
+class JokeReaderHandler(SimpleHTTPRequestHandler):
+    server_version = "JokeReader/0.1"
+
+    def __init__(self, *args: Any, directory: str | None = None, **kwargs: Any) -> None:
+        super().__init__(*args, directory=str(READER_DIR), **kwargs)
+
+    def send_json(self, payload: Any, status: HTTPStatus = HTTPStatus.OK) -> None:
+        response = json_response(payload, status)
+        self.send_response(response["status"])
+        for key, value in response["headers"].items():
+            self.send_header(key, value)
+        self.send_header("Content-Length", str(len(response["body"])))
+        self.end_headers()
+        self.wfile.write(response["body"])
+
+    def send_error_json(self, message: str, status: HTTPStatus = HTTPStatus.BAD_REQUEST) -> None:
+        self.send_json({"error": message}, status)
+
+    def do_GET(self) -> None:
+        path = urlparse(self.path).path
+        try:
+            if path == "/api/manifest":
+                self.send_json(load_manifest())
+                return
+            if path == "/api/state":
+                self.send_json(load_state())
+                return
+            if path == "/api/health":
+                self.send_json({"ok": True})
+                return
+        except (ManifestError, StateError) as exc:
+            self.send_error_json(str(exc), HTTPStatus.INTERNAL_SERVER_ERROR)
+            return
+        super().do_GET()
+
+    def do_POST(self) -> None:
+        path = urlparse(self.path).path
+        try:
+            if path == "/api/manifest/regenerate":
+                self.send_json(save_manifest())
+                return
+            if path == "/api/state":
+                length = int(self.headers.get("Content-Length", "0"))
+                raw = self.rfile.read(length) if length else b"{}"
+                payload = json.loads(raw.decode("utf-8"))
+                joke_id, read = validate_state_payload(payload)
+                self.send_json(set_read_state(STATE_PATH, joke_id, read))
+                return
+            self.send_error_json("Unknown API endpoint", HTTPStatus.NOT_FOUND)
+        except json.JSONDecodeError:
+            self.send_error_json("Request body must be valid JSON")
+        except (ManifestError, StateError) as exc:
+            self.send_error_json(str(exc), HTTPStatus.BAD_REQUEST)
+
+
+def run_server(host: str = "127.0.0.1", port: int = 8765) -> None:
+    DATA_DIR.mkdir(exist_ok=True)
+    READER_DIR.mkdir(exist_ok=True)
+    save_manifest()
+    load_state()
+    server = ThreadingHTTPServer((host, port), JokeReaderHandler)
+    url = f"http://{host}:{port}/"
+    print(f"Joke reader running at {url}", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nStopping joke reader.", flush=True)
+    finally:
+        server.server_close()
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Run the local joke reader server.")
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", default=8765, type=int)
+    parser.add_argument("--regenerate-manifest", action="store_true")
+    args = parser.parse_args(argv)
+    if args.regenerate_manifest:
+        manifest = save_manifest()
+        print(f"Generated {manifest['count']} jokes at {MANIFEST_PATH}")
+        return 0
+    run_server(args.host, args.port)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
