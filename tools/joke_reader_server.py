@@ -179,3 +179,68 @@ def build_manifest(root: Path = ROOT) -> dict[str, Any]:
         "count": len(jokes),
         "jokes": jokes,
     }
+
+
+def ensure_parent(path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+
+def load_json_file(path: Path) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise StateError(f"Malformed JSON in {path}") from exc
+
+
+def write_json_atomic(path: Path, payload: Any) -> None:
+    ensure_parent(path)
+    temp_path = path.with_name(f"{path.name}.tmp")
+    with temp_path.open("w", encoding="utf-8") as handle:
+        json.dump(payload, handle, ensure_ascii=False, indent=2)
+        handle.write("\n")
+        handle.flush()
+        os.fsync(handle.fileno())
+    temp_path.replace(path)
+
+
+def load_state(path: Path = STATE_PATH) -> dict[str, Any]:
+    ensure_parent(path)
+    if not path.exists():
+        write_json_atomic(path, {})
+        return {}
+    state = load_json_file(path)
+    if not isinstance(state, dict):
+        raise StateError(f"State file {path} must contain a JSON object")
+    return state
+
+
+def write_state(path: Path, state: dict[str, Any]) -> None:
+    write_json_atomic(path, state)
+
+
+def set_read_state(path: Path, joke_id: str, read: bool) -> dict[str, Any]:
+    state = load_state(path)
+    state[joke_id] = {
+        "read": read,
+        "read_at": datetime.now(timezone.utc).isoformat() if read else None,
+    }
+    write_state(path, state)
+    return state
+
+
+def save_manifest(root: Path = ROOT, path: Path = MANIFEST_PATH) -> dict[str, Any]:
+    manifest = build_manifest(root)
+    write_json_atomic(path, manifest)
+    return manifest
+
+
+def load_manifest(root: Path = ROOT, path: Path = MANIFEST_PATH) -> dict[str, Any]:
+    if not path.exists():
+        return save_manifest(root, path)
+    try:
+        manifest = load_json_file(path)
+    except StateError:
+        return save_manifest(root, path)
+    if not isinstance(manifest, dict) or "jokes" not in manifest:
+        return save_manifest(root, path)
+    return manifest

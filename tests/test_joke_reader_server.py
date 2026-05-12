@@ -102,3 +102,34 @@ class ParserTests(unittest.TestCase):
             )
             with self.assertRaises(reader.ManifestError):
                 reader.build_manifest(root)
+
+
+class StateTests(unittest.TestCase):
+    def test_missing_state_initializes_empty_file(self):
+        with tempfile.TemporaryDirectory() as temp:
+            state_path = Path(temp) / "data" / "reading-state.json"
+            state = reader.load_state(state_path)
+            self.assertEqual(state, {})
+            self.assertEqual(json.loads(state_path.read_text(encoding="utf-8")), {})
+
+    def test_mark_read_and_unread_updates_only_target_id(self):
+        with tempfile.TemporaryDirectory() as temp:
+            state_path = Path(temp) / "reading-state.json"
+            reader.write_state(state_path, {"existing": {"read": True, "read_at": "2026-05-12T00:00:00+00:00"}})
+            state = reader.set_read_state(state_path, "target", True)
+            self.assertTrue(state["target"]["read"])
+            self.assertIn("read_at", state["target"])
+            self.assertTrue(state["existing"]["read"])
+
+            state = reader.set_read_state(state_path, "target", False)
+            self.assertFalse(state["target"]["read"])
+            self.assertIsNone(state["target"]["read_at"])
+            self.assertTrue(state["existing"]["read"])
+
+    def test_malformed_state_is_not_overwritten(self):
+        with tempfile.TemporaryDirectory() as temp:
+            state_path = Path(temp) / "reading-state.json"
+            state_path.write_text("{not valid json", encoding="utf-8")
+            with self.assertRaises(reader.StateError):
+                reader.load_state(state_path)
+            self.assertEqual(state_path.read_text(encoding="utf-8"), "{not valid json")
