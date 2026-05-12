@@ -273,6 +273,10 @@ class JokeReaderHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args: Any, directory: str | None = None, **kwargs: Any) -> None:
         super().__init__(*args, directory=str(READER_DIR), **kwargs)
 
+    def end_headers(self) -> None:
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
     def send_json(self, payload: Any, status: HTTPStatus = HTTPStatus.OK) -> None:
         response = json_response(payload, status)
         self.send_response(response["status"])

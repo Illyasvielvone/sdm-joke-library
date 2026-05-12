@@ -37,7 +37,9 @@ function topicKey(joke) {
 }
 
 function buildTopicFilters() {
-  const topics = [...new Set(state.manifest.map(topicKey))].sort();
+  const topicSet = new Set(state.manifest.map(topicKey));
+  const topics = [...topicSet].sort();
+  state.filters.topics = new Set([...state.filters.topics].filter((topic) => topicSet.has(topic)));
   const container = $("topicFilters");
   container.innerHTML = "";
   for (const topic of topics) {
@@ -45,6 +47,7 @@ function buildTopicFilters() {
     const input = document.createElement("input");
     input.type = "checkbox";
     input.value = topic;
+    input.checked = state.filters.topics.has(topic);
     input.addEventListener("change", () => {
       if (input.checked) state.filters.topics.add(topic);
       else state.filters.topics.delete(topic);
