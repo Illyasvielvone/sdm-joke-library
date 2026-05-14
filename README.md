@@ -69,10 +69,47 @@ Editing the launchers: `Open Joke Reader.command` is a plain bash script and ope
 - `R`: reshuffle the current queue.
 - `/`: open help.
 
-## Repository Layout
+## Repository Structure
+
+```text
+jokes/
+├── 00 Start Here/              # Orientation notes and build progress
+├── 10 Anthology/               # Main clean joke clusters
+│   ├── 01 Everyday Life/
+│   ├── 02 Work & Office/
+│   ├── 03 Tech & Internet/
+│   ├── 04 Engineering & CS/
+│   ├── 05 Relationships/
+│   ├── 06 Language & Wordplay/
+│   ├── 07 Regional Humour/
+│   ├── 08 Forms/
+│   └── 09 Mood/
+├── 20 Humour Mechanics/        # Mechanism notes (puns, callbacks, bathos, ...)
+├── 30 Culture Notes/           # Cultural/context notes linked from jokes
+├── 80 After Dark/              # Adult or after-dark material only
+├── 90 Indexes/                 # Maps, trails, and curated reading paths
+├── reader/                     # Vanilla HTML/CSS/JS joke-reader frontend
+│   ├── app.js
+│   ├── index.html
+│   └── styles.css
+├── tools/                      # Python generator and local reader server
+│   ├── generate_humour_anthology.py
+│   └── joke_reader_server.py
+├── tests/                      # Unit tests for reader parsing, state, API
+│   └── test_joke_reader_server.py
+├── data/                       # App-owned generated reader files (gitignored)
+├── docs/                       # Additional project documentation
+├── assets/                     # Covers, memes, and reference placeholders
+├── Joke Reader.app/            # macOS one-click launcher (AppleScript bundle)
+├── Open Joke Reader.command    # macOS one-click launcher (bash script)
+├── AGENTS.md                   # Instructions for AI coding agents
+└── README.md
+```
+
+Top-level folder roles:
 
 - `00 Start Here/`: orientation notes and build progress.
-- `10 Anthology/`: main clean joke clusters.
+- `10 Anthology/`: main clean joke clusters, organised by theme.
 - `20 Humour Mechanics/`: mechanism notes linked from jokes.
 - `30 Culture Notes/`: cultural/context notes linked from jokes.
 - `80 After Dark/`: adult or after-dark material only.
