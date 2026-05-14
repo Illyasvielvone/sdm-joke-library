@@ -46,6 +46,17 @@ The reader:
 
 Generated reader data is intentionally ignored by git.
 
+## One-Click Launchers (macOS)
+
+Two equivalent launchers at the vault root start the reader in one step. Both auto-pick the first free port in `8765..8775`, open the URL in your default browser, and stop the server cleanly when you close them.
+
+- `Open Joke Reader.command` — double-click to launch. A Terminal window stays open as the stop handle; close it (or `Ctrl-C`) to kill the server.
+- `Joke Reader.app` — double-click to launch. A Dock icon is the stop handle; `Cmd-Q` (or right-click the Dock icon → Quit) kills the server.
+
+First-time launch on macOS: Finder may refuse with "unidentified developer". Right-click the launcher and choose **Open** once — macOS will remember and let you double-click it thereafter.
+
+Editing the launchers: `Open Joke Reader.command` is a plain bash script and opens in any text editor. `Joke Reader.app` is a compiled AppleScript bundle; open it in **Script Editor** (built into macOS, in `/System/Applications/Utilities/`). Both files are heavily commented.
+
 ## Reader Controls
 
 - `Right`: next joke.
